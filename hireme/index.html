@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Priyanshu Urmaliya</title>
   <meta name="description" content="I'm Priyanshu — an AI engineer and full-stack developer. I love turning ideas into products and shipping them on the internet." />
-  <meta name="theme-color" content="#141413" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="canonical" href="https://hireme.upriyanshu.tech/" />
   <link rel="icon" href="/assets/priyanshu-portrait.jpg" />
   <link rel="apple-touch-icon" href="/assets/priyanshu-portrait.jpg" />
@@ -25,14 +29,22 @@
 
   <style>
     :root {
-      --bg: #141413;
-      --ink: #edede8;
-      --muted: #8f8f88;
-      --line: #2e2e2b;
+      --bg: #f6f6f2;
+      --ink: #1d1d1b;
+      --muted: #6f6f6a;
+      --line: #d9d9d3;
       --green: #22c55e;
       --sans: "Inter", system-ui, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
-      color-scheme: dark;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141413; --ink: #edede8; --muted: #8f8f88; --line: #2e2e2b; color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #141413; --ink: #edede8; --muted: #8f8f88; --line: #2e2e2b; color-scheme: dark;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
@@ -96,7 +108,17 @@
     .more { margin-top: 18px; text-transform: none; }
     .more:hover { color: var(--ink); }
 
-    .foot { padding: 34px 0 20px; }
+    .foot { padding: 34px 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .theme-toggle {
+      font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--muted);
+      background: none; border: 0; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .theme-toggle:hover { color: var(--ink); }
+    .theme-toggle svg { width: 14px; height: 14px; }
+    .theme-toggle .sun { display: none; }
+    .is-dark .theme-toggle .sun { display: inline; }
+    .is-dark .theme-toggle .moon { display: none; }
 
     @media (max-width: 720px) {
       .page { padding: 16px; }
@@ -216,8 +238,38 @@
     </main>
 
     <hr class="rule" />
-    <footer class="foot label">© Priyanshu Urmaliya 2026</footer>
+    <footer class="foot label">
+      <span>© Priyanshu Urmaliya 2026</span>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="theme-text">Dark</span>
+      </button>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var btn = document.querySelector(".theme-toggle");
+      var label = btn.querySelector(".theme-text");
+      function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches; }
+      function sync() {
+        var dark = isDark();
+        document.body.classList.toggle("is-dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = dark ? "#141413" : "#f6f6f2"; });
+      }
+      btn.addEventListener("click", function () {
+        root.dataset.theme = isDark() ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+        sync();
+      });
+      mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync);
+      sync();
+    })();
+  </script>
 
   <!-- Vercel Web Analytics: enable "Analytics" on the Vercel project to count QR scans -->
   <script defer src="/_vercel/insights/script.js"></script>
