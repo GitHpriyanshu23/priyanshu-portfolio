@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Priyanshu Urmaliya</title>
+  <meta name="description" content="I'm Priyanshu — an AI engineer and full-stack developer. I love turning ideas into products and shipping them on the internet." />
+  <meta name="theme-color" content="#141413" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://hireme.upriyanshu.tech/" />
+  <link rel="icon" href="/assets/priyanshu-portrait.jpg" />
+  <link rel="apple-touch-icon" href="/assets/priyanshu-portrait.jpg" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://hireme.upriyanshu.tech/" />
+  <meta property="og:title" content="Priyanshu Urmaliya — AI Engineer" />
+  <meta property="og:description" content="AI engineer & full-stack developer. Building RAG systems, LLM apps and real products." />
+  <meta property="og:image" content="https://hireme.upriyanshu.tech/assets/priyanshu-portrait.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@imdevPU23" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #141413;
+      --ink: #edede8;
+      --muted: #8f8f88;
+      --line: #2e2e2b;
+      --green: #22c55e;
+      --sans: "Inter", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-size: 17px; line-height: 1.75; letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    .page { max-width: 1440px; margin: 0 auto; padding: 32px 64px; }
+    .rule { border: 0; border-top: 1px dashed var(--line); height: 0; }
+
+    .grid {
+      display: grid; grid-template-columns: 530px 300px; justify-content: space-between;
+      gap: 48px; padding: 48px 0 84px;
+    }
+
+    .label {
+      font-family: var(--mono); font-size: 13px; font-weight: 400; line-height: 1.4;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+    }
+    h2.section { margin: 28px 0 10px; }
+
+    /* Header */
+    .who { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 30px; }
+    .avatar { width: 110px; height: 130px; border-radius: 12px; object-fit: cover; }
+    .name { font-size: 16px; line-height: 1.3; }
+
+    .body { font-size: 16px; line-height: 1.85; color: var(--muted); }
+    .hl { color: var(--ink); }
+
+    /* Socials */
+    .socials { list-style: none; display: grid; gap: 12px; }
+    .socials a { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; line-height: 28px; color: var(--muted); }
+    .social-icon {
+      width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+      color: #fff; flex-shrink: 0;
+    }
+    .social-icon svg { width: 13px; height: 13px; }
+    .social-name {
+      color: var(--ink);
+      text-decoration: underline; text-decoration-color: var(--muted);
+      text-decoration-thickness: 1px; text-underline-offset: 4px;
+    }
+    .socials a:hover .social-name { text-decoration-color: var(--ink); }
+    .dash { color: var(--line); }
+
+    /* Products */
+    .products { list-style: none; display: grid; gap: 18px; margin-top: 14px; }
+    .product { display: flex; align-items: center; gap: 12px; }
+    .tile { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; flex-shrink: 0; display: grid; place-items: center; }
+    .tile img { width: 46px; height: 46px; border-radius: 10px; }
+    .meta { display: flex; flex-direction: column; }
+    .title { font-size: 16px; line-height: 1.35; }
+    .product:hover .title { opacity: .75; }
+    .sub { font-size: 12px; margin-top: 2px; display: flex; align-items: center; gap: 8px; text-transform: none; }
+    .live { display: inline-flex; align-items: center; gap: 8px; }
+    .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .more { margin-top: 18px; text-transform: none; }
+    .more:hover { color: var(--ink); }
+
+    .foot { padding: 34px 0 20px; }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px; }
+      .grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <hr class="rule" />
+
+    <main class="grid">
+      <section class="left">
+        <header class="who">
+          <img class="avatar" src="/assets/priyanshu-portrait.jpg" alt="Priyanshu Urmaliya" width="110" height="130" />
+          <div>
+            <div class="name">Priyanshu Urmaliya</div>
+            <div class="label">AI Engineer</div>
+          </div>
+        </header>
+
+        <p class="body">
+          I’m Priyanshu — an <span class="hl">AI engineer</span> and <span class="hl">full-stack developer</span>.
+          I love turning ideas into products and shipping them on the internet.
+        </p>
+
+        <h2 class="label section">Info</h2>
+        <p class="body">
+          I build RAG systems, LLM apps and AI + IoT products end to end — from retrieval
+          pipelines and APIs to the UI people actually use. Runner-up at Smart India Hackathon
+          2025 and a finalist in 2024. Right now I’m open to full-time roles and freelance work,
+          so if you’re building something in AI, <a class="hl" href="https://cal.com/priyanshu-urmaliya/15min?overlayCalendar=true" target="_blank" rel="noopener">let’s talk</a>.
+          I write about what I learn on <a class="hl" href="https://medium.com/@priyanshuurmaliya2003" target="_blank" rel="noopener">Medium</a>
+          and share what I’m building in public, on <a class="hl" href="https://x.com/imdevPU23" target="_blank" rel="noopener">X</a>.
+        </p>
+
+        <h2 class="label section">Socials</h2>
+        <ul class="socials">
+          <li>
+            <a href="https://x.com/imdevPU23" target="_blank" rel="noopener">
+              <span class="social-icon" style="background:#000">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.48 3.24H4.3z"/></svg>
+              </span>
+              <span class="social-name">Twitter</span>
+              <span class="dash">—</span>
+              <span class="count">~1.2k followers</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/priyanshu-urmaliya-1183b425a/" target="_blank" rel="noopener">
+              <span class="social-icon" style="background:#0a66c2">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+              </span>
+              <span class="social-name">LinkedIn</span>
+              <span class="dash">—</span>
+              <span class="count">~1.9k followers</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://medium.com/@priyanshuurmaliya2003" target="_blank" rel="noopener">
+              <span class="social-icon" style="background:#121212">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12m7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12"/></svg>
+              </span>
+              <span class="social-name">Medium</span>
+              <span class="dash">—</span>
+              <span class="count">I write here</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:priyanshuurmaliya23011@gmail.com?subject=Hey%20Priyanshu">
+              <span class="social-icon" style="background:#ea4335">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </span>
+              <span class="social-name">Email</span>
+              <span class="dash">—</span>
+              <span class="count">say hi</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <aside class="right">
+        <h2 class="label">Products</h2>
+        <ul class="products">
+          <li>
+            <a class="product" href="https://ragkno.com" target="_blank" rel="noopener">
+              <span class="tile"><img src="/assets/ragkno.svg" alt="" width="46" height="46" /></span>
+              <span class="meta">
+                <span class="title">Ragkno</span>
+                <span class="label sub">ragkno.com <span>•</span> <span class="live"><i></i>Live</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="product" href="https://seenlio.app" target="_blank" rel="noopener">
+              <span class="tile"><img src="/assets/seenlio.png" alt="" width="46" height="46" /></span>
+              <span class="meta">
+                <span class="title">Seenlio</span>
+                <span class="label sub">seenlio.app <span>•</span> <span class="live"><i></i>Live</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="product" href="https://smart-plant-dr.vercel.app/" target="_blank" rel="noopener">
+              <span class="tile" style="background:linear-gradient(160deg,#4ade80,#15803d)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </span>
+              <span class="meta">
+                <span class="title">Smart Plant Doctor</span>
+                <span class="label sub">vercel.app <span>•</span> <span class="live"><i></i>Live</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <a class="label more" href="https://www.upriyanshu.tech/projects" target="_blank" rel="noopener" style="display:block">+ more projects on upriyanshu.tech</a>
+      </aside>
+    </main>
+
+    <hr class="rule" />
+    <footer class="foot label">© Priyanshu Urmaliya 2026</footer>
+  </div>
+
+  <!-- Vercel Web Analytics: enable "Analytics" on the Vercel project to count QR scans -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
